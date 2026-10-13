@@ -1,0 +1,1 @@
+*Captura pantalla WSL
