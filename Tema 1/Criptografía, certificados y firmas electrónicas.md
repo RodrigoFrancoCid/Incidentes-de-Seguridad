@@ -777,3 +777,8 @@ La parte criptográfica proporciona mecanismos técnicos adicionales:
 * Guardar el archivo SAM en un dispositivo USB desde el programa de instalación de Windows 11
 * Cambiar una contraseña de usuario en Windows 11 sustituyendo el fichero SAM
 * Cómo quitar la contraseña de cualquier usuario en Windows 11 desde PowerShell (método utilman.exe)
+
+#### Linux
+* https://www.jesusninoc.com/06/09/cambiar-la-contrasena-de-un-usuario-de-ubuntu-desde-un-live-cd-de-linux/
+* https://www.jesusninoc.com/11/13/comandos-para-trabajar-con-discos-en-linux/
+
