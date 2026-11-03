@@ -22,7 +22,7 @@ La empresa no dispone de un procedimiento formal de prevención ni de respuesta 
 - Crear un cartel sobre phishing y una guía de buenas prácticas.
 - Explicar la utilidad del cifrado simétrico y asimétrico, las funciones hash, los certificados digitales, las firmas electrónicas, las PKI y Diffie-Hellman.
 
-### 2. Detección y auditoría
+### 2. Detección y auditoría (auditar el seguimiento de procesos(mccc.exe))
 
 - Clasificar el incidente y determinar su gravedad.
 - Identificar qué sistemas y servicios pueden estar afectados.
