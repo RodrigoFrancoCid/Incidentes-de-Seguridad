@@ -18,6 +18,76 @@ La misión del responsable de ciberseguridad será identificar el origen y alcan
 
 ## 2. Actividades
 
+# 1. Prevención y concienciación
+
+## 1.1. Identificación de los principales riesgos y amenazas
+
+Como responsable del equipo de ciberseguridad de **TechNova S.L.**, antes de establecer las medidas de prevención considero necesario identificar los principales riesgos a los que está expuesta la organización.
+
+El incidente analizado tiene como punto de entrada un **correo de phishing**, pero el riesgo no se limita al propio correo. Una vez que el empleado ejecuta el archivo malicioso, pueden producirse diferentes consecuencias: compromiso del equipo, robo de credenciales, acceso a recursos compartidos, comunicación con servidores externos y posible exposición de información personal.
+
+Los principales riesgos identificados son los siguientes:
+
+| ID | Riesgo / amenaza | Descripción | Posible consecuencia |
+|---|---|---|---|
+| R1 | **Phishing** | Correos fraudulentos que imitan comunicaciones legítimas de la empresa para engañar a los empleados. | Ejecución de malware, robo de credenciales o acceso inicial a la red. |
+| R2 | **Ingeniería social** | Manipulación de los empleados para conseguir que realicen acciones inseguras. | Entrega de información, apertura de archivos o acceso no autorizado. |
+| R3 | **Malware** | Ejecución de software malicioso mediante archivos adjuntos o enlaces. | Compromiso del equipo, robo de información y comunicaciones con servidores externos. |
+| R4 | **Compromiso de credenciales** | Obtención o utilización ilegítima de las credenciales de un empleado. | Acceso a sistemas, cuentas y carpetas compartidas. |
+| R5 | **Acceso no autorizado a recursos compartidos** | Utilización de un equipo comprometido para intentar acceder a carpetas o recursos de otros sistemas. | Acceso, modificación o extracción de información. |
+| R6 | **Exfiltración de información** | Extracción de documentos o datos desde los sistemas de la empresa hacia un sistema externo. | Pérdida de confidencialidad y posible brecha de datos personales. |
+| R7 | **Conexiones maliciosas** | Comunicación de equipos comprometidos con direcciones IP o dominios externos sospechosos. | Control remoto, descarga de malware o envío de información. |
+| R8 | **Falta de monitorización** | Ausencia de mecanismos suficientes para detectar y analizar actividad anómala. | Mayor tiempo de permanencia del atacante y dificultad para investigar el incidente. |
+| R9 | **Falta de procedimientos de respuesta** | La empresa no dispone de un protocolo formal para gestionar incidentes. | Respuesta desorganizada, pérdida de evidencias y mayor impacto. |
+| R10 | **Falta de formación del personal** | Los empleados pueden desconocer cómo identificar y comunicar amenazas. | Mayor probabilidad de éxito de ataques de phishing e ingeniería social. |
+
+### Priorización de los riesgos
+
+No todos los riesgos tienen la misma importancia. En este incidente considero prioritarios aquellos que pueden provocar directamente la entrada del atacante o facilitar su permanencia dentro de la organización.
+
+#### Riesgos críticos/prioritarios
+
+- **R1 — Phishing**
+- **R3 — Malware**
+- **R4 — Compromiso de credenciales**
+- **R5 — Acceso no autorizado a recursos compartidos**
+- **R6 — Exfiltración de información**
+
+#### Riesgos importantes
+
+- **R7 — Conexiones maliciosas**
+- **R8 — Falta de monitorización**
+- **R9 — Falta de procedimientos**
+- **R10 — Falta de formación**
+
+El **phishing** se considera el riesgo inicial más relevante en el escenario planteado, ya que constituye el mecanismo utilizado para conseguir que un empleado ejecute el archivo malicioso. Sin embargo, la gravedad del incidente aumenta debido a los riesgos posteriores relacionados con el compromiso del equipo, el acceso a recursos internos y la posible extracción de información.
+
+### Relación entre los riesgos
+
+En este caso los riesgos no se producen de forma aislada, sino que forman una cadena:
+
+```text
+Phishing
+   ↓
+Ingeniería social
+   ↓
+Ejecución del malware
+   ↓
+Compromiso del equipo
+   ↓
+Posible robo de credenciales
+   ↓
+Acceso a recursos compartidos
+   ↓
+Comunicación con sistemas externos
+   ↓
+Posible extracción de información
+```
+
+Esta relación será importante durante el resto del trabajo, ya que las medidas de prevención y las técnicas de detección deberán intentar **romper esta cadena en diferentes puntos**.
+
+
+
 ### 1. Prevención y concienciación
 
 - Identificar los principales riesgos y amenazas.
