@@ -16,11 +16,9 @@ Ante esta situación, se constituye un equipo de respuesta al incidente y se des
 
 La misión del responsable de ciberseguridad será identificar el origen y alcance del incidente, recopilar y preservar las evidencias, analizar los sistemas y conexiones afectados, contener y eliminar la amenaza, determinar si se ha producido un acceso o extracción de información, recuperar los sistemas afectados y establecer medidas de prevención que reduzcan el riesgo de que el incidente vuelva a producirse.
 
-## 2. Actividades
+## 2. Prevención y concienciación
 
-# 1. Prevención y concienciación
-
-## 1.1. Identificación de los principales riesgos y amenazas
+## 2.1. Identificación de los principales riesgos y amenazas
 
 Como responsable del equipo de ciberseguridad de **TechNova S.L.**, antes de establecer las medidas de prevención considero necesario identificar los principales riesgos a los que está expuesta la organización.
 
@@ -86,6 +84,205 @@ Posible extracción de información
 
 Esta relación será importante durante el resto del trabajo, ya que las medidas de prevención y las técnicas de detección deberán intentar **romper esta cadena en diferentes puntos**.
 
+## 2.2. Normas de seguridad para los puestos de trabajo
+
+Como responsable del equipo de ciberseguridad de **TechNova S.L.**, se establecen una serie de normas de seguridad destinadas a reducir la probabilidad de que los puestos de trabajo sean utilizados como punto de entrada para ataques informáticos.
+
+Estas medidas están directamente relacionadas con los riesgos identificados en el apartado anterior, especialmente con el phishing, la ejecución de malware, el robo de credenciales y el acceso no autorizado a recursos internos.
+
+### 2.2.1. Uso seguro del correo electrónico
+
+Los empleados deberán aplicar las siguientes medidas al utilizar el correo corporativo:
+
+- No abrir archivos adjuntos procedentes de remitentes desconocidos o sospechosos.
+- Comprobar cuidadosamente la dirección real del remitente y no únicamente el nombre mostrado.
+- No acceder a enlaces incluidos en correos sospechosos.
+- Comprobar el contexto y el contenido del mensaje antes de realizar cualquier acción.
+- No proporcionar contraseñas, códigos de verificación ni información confidencial mediante correo electrónico.
+- Ante cualquier mensaje sospechoso, deberá utilizarse el procedimiento establecido para comunicarlo al departamento de ciberseguridad.
+- Los archivos ejecutables o documentos que soliciten habilitar macros o ejecutar contenido deberán tratarse como potencialmente peligrosos.
+
+En el caso analizado, estas medidas habrían permitido reducir considerablemente la probabilidad de que el empleado ejecutase el archivo malicioso recibido mediante phishing.
+
+---
+
+### 2.2.2. Gestión de contraseñas y autenticación
+
+Los usuarios deberán utilizar contraseñas robustas y diferentes para los distintos servicios corporativos.
+
+Se establecen las siguientes normas:
+
+- No compartir contraseñas con otros trabajadores.
+- No almacenar contraseñas en documentos de texto sin protección.
+- No utilizar contraseñas relacionadas con información personal fácilmente identificable.
+- No reutilizar contraseñas corporativas en servicios personales.
+- Utilizar gestores de contraseñas autorizados por la empresa cuando sea necesario.
+- Activar autenticación multifactor (MFA) en los servicios que lo permitan.
+- Cambiar inmediatamente las credenciales cuando exista sospecha de compromiso.
+
+Estas medidas tienen como objetivo reducir el impacto de un posible robo de credenciales durante un ataque.
+
+---
+
+### 2.2.3. Instalación y ejecución de software
+
+Los empleados no podrán instalar software por iniciativa propia en los equipos corporativos.
+
+Se establecen las siguientes medidas:
+
+- Las aplicaciones deberán proceder de fuentes oficiales y autorizadas.
+- La instalación de software deberá ser realizada o autorizada por el departamento de informática.
+- No se ejecutarán programas descargados de páginas desconocidas.
+- No se utilizarán cracks, activadores ni software de procedencia dudosa.
+- Los usuarios no deberán disponer de privilegios administrativos innecesarios.
+- Los archivos descargados de Internet deberán analizarse antes de su ejecución cuando exista cualquier duda sobre su procedencia.
+
+Esta medida resulta especialmente importante en el incidente investigado, ya que el ataque se inicia mediante la ejecución de un archivo malicioso.
+
+---
+
+### 2.2.4. Actualizaciones y protección del sistema
+
+Los sistemas operativos y aplicaciones deberán mantenerse actualizados.
+
+La empresa deberá garantizar:
+
+- Actualizaciones de seguridad del sistema operativo.
+- Actualización periódica de aplicaciones.
+- Antivirus o solución EDR activa.
+- Actualización de las bases de datos de detección.
+- Firewall activo.
+- Desactivación de servicios innecesarios.
+- Revisión periódica de software instalado.
+
+Los empleados no deberán desactivar el antivirus, firewall u otros mecanismos de protección establecidos por el departamento de informática.
+
+---
+
+### 2.2.5. Uso de dispositivos externos
+
+El uso de dispositivos USB y otros medios extraíbles deberá estar controlado.
+
+Se establecen las siguientes normas:
+
+- No conectar dispositivos USB desconocidos.
+- No utilizar dispositivos encontrados o pertenecientes a terceros.
+- Analizar los dispositivos autorizados antes de utilizarlos.
+- No ejecutar automáticamente programas contenidos en dispositivos externos.
+- Evitar almacenar información corporativa sensible en dispositivos extraíbles sin autorización.
+- En caso de pérdida de un dispositivo corporativo, deberá comunicarse inmediatamente al departamento de informática.
+
+---
+
+### 2.2.6. Protección de la información
+
+Los trabajadores deberán aplicar medidas para evitar la exposición accidental o intencionada de información corporativa.
+
+Entre ellas:
+
+- Bloquear el equipo cuando el usuario se ausente de su puesto.
+- No dejar documentos confidenciales a la vista.
+- No enviar información corporativa a cuentas personales.
+- No almacenar información sensible en servicios externos no autorizados.
+- Utilizar los recursos compartidos únicamente cuando sean necesarios.
+- Respetar los permisos establecidos para cada usuario.
+- Eliminar correctamente documentos que contengan información sensible cuando ya no sean necesarios.
+
+La información personal de clientes deberá recibir especial protección debido a las posibles consecuencias legales y de seguridad derivadas de una exposición.
+
+---
+
+### 2.2.7. Uso de recursos compartidos
+
+El acceso a carpetas y recursos compartidos deberá realizarse siguiendo el principio de mínimo privilegio.
+
+Cada trabajador tendrá únicamente los permisos necesarios para desarrollar sus funciones.
+
+Se deberán aplicar las siguientes medidas:
+
+- No compartir carpetas con permisos superiores a los necesarios.
+- Revisar periódicamente los permisos.
+- Evitar permisos de escritura cuando únicamente sea necesario consultar información.
+- Registrar y monitorizar accesos relevantes.
+- Revocar inmediatamente los permisos de usuarios que abandonen la empresa o cambien de puesto.
+- Separar la información por departamentos cuando sea necesario.
+
+Esta medida es especialmente relevante en el incidente actual, ya que se han detectado intentos de acceso a carpetas compartidas.
+
+---
+
+### 2.2.8. Comunicación de incidentes
+
+Todos los empleados deberán comunicar inmediatamente cualquier comportamiento anómalo.
+
+Algunos ejemplos son:
+
+- Recepción de un correo sospechoso.
+- Apertura accidental de un archivo sospechoso.
+- Aparición de ventanas inesperadas.
+- Antivirus mostrando una alerta.
+- Equipo funcionando de manera anormal.
+- Archivos que aparecen, desaparecen o cambian de nombre.
+- Solicitudes inesperadas de credenciales.
+- Conexiones o programas desconocidos.
+
+Los empleados no deberán intentar eliminar por su cuenta posibles evidencias ni modificar el equipo afectado si existe sospecha de un incidente.
+
+En su lugar, deberán informar al departamento de ciberseguridad siguiendo el procedimiento establecido.
+
+---
+
+### 2.2.9. Principio de mínimo privilegio
+
+Los usuarios deberán disponer únicamente de los permisos necesarios para realizar sus funciones.
+
+Los equipos de los empleados no deberán utilizar cuentas con privilegios administrativos de forma habitual.
+
+Cuando sea necesario realizar una tarea administrativa, deberá utilizarse una cuenta autorizada específicamente para ello.
+
+Esta medida permite limitar el impacto de un posible malware, ya que el compromiso de una cuenta con privilegios reducidos dificulta que el atacante pueda realizar determinadas modificaciones en el sistema.
+
+---
+
+### 2.2.10. Monitorización y auditoría
+
+Los equipos corporativos deberán disponer de mecanismos que permitan detectar actividad anómala.
+
+Entre los mecanismos previstos se encuentran:
+
+- Registro de eventos de Windows.
+- Antivirus o EDR.
+- Firewall.
+- Monitorización de conexiones de red.
+- Registro de procesos.
+- Auditoría de accesos a recursos compartidos.
+- Herramientas de monitorización centralizada cuando estén disponibles.
+
+La información obtenida mediante estos mecanismos será fundamental para investigar incidentes como el descrito en este trabajo.
+
+En particular, se realizará seguimiento de procesos considerados relevantes para la investigación, entre ellos `mccc.exe`, analizando su ejecución, ubicación, hash, procesos relacionados y conexiones de red.
+
+---
+
+### 2.2.11. Resumen de las medidas
+
+Las principales medidas de seguridad establecidas para los puestos de trabajo son:
+
+| Área | Medida principal | Riesgo reducido |
+|---|---|---|
+| Correo | Formación y detección de phishing | Phishing |
+| Contraseñas | Contraseñas robustas + MFA | Robo de credenciales |
+| Software | Instalación controlada | Malware |
+| Actualizaciones | Parches de seguridad | Explotación de vulnerabilidades |
+| Antivirus | Protección activa | Malware |
+| Firewall | Control de conexiones | Comunicaciones maliciosas |
+| USB | Control de dispositivos externos | Malware |
+| Recursos compartidos | Mínimo privilegio | Acceso no autorizado |
+| Información | Protección de datos sensibles | Exfiltración |
+| Monitorización | Logs y seguimiento de procesos | Detección tardía |
+| Incidentes | Comunicación inmediata | Propagación y pérdida de evidencias |
+
+Estas normas permiten establecer una primera línea de defensa frente al incidente analizado. Sin embargo, las medidas técnicas deben complementarse con la **formación y concienciación de los empleados**, ya que el factor humano constituye uno de los principales elementos implicados en los ataques de phishing.
 
 
 ### 1. Prevención y concienciación
