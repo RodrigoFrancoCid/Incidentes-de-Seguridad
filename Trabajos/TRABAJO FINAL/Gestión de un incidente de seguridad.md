@@ -1,4 +1,4 @@
-#1 Descripción del caso
+## 1. Descripción del caso
 TechNova S.L., empresa dedicada a servicios tecnológicos y con aproximadamente 100 empleados, ha sufrido un incidente de ciberseguridad que podría haber comprometido varios equipos de la organización y afectar a información personal de clientes.
 
 El incidente se inicia cuando varios trabajadores reciben un correo electrónico aparentemente enviado por el departamento de Recursos Humanos. El mensaje solicita revisar una documentación interna y contiene un archivo adjunto que aparenta ser un documento legítimo.
