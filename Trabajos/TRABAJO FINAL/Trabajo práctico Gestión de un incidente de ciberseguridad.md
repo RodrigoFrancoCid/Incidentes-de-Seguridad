@@ -284,6 +284,60 @@ Las principales medidas de seguridad establecidas para los puestos de trabajo so
 
 Estas normas permiten establecer una primera línea de defensa frente al incidente analizado. Sin embargo, las medidas técnicas deben complementarse con la **formación y concienciación de los empleados**, ya que el factor humano constituye uno de los principales elementos implicados en los ataques de phishing.
 
+## 2.3. — Plan de formación y concienciación
+
+El objetivo del plan de formación es conseguir que los empleados de TechNova S.L. sepan identificar situaciones de riesgo y conozcan cómo actuar ante ellas. No se busca que los trabajadores sean expertos en ciberseguridad, sino que sean capaces de reconocer las amenazas más habituales y evitar errores que puedan facilitar un incidente.
+
+## Plan de formación
+
+La formación se realizará de forma sencilla y práctica, dividida en varias sesiones:
+
+| Sesión | Contenido |
+|---|---|
+| 1. Phishing | Cómo reconocer correos falsos, enlaces sospechosos y archivos adjuntos peligrosos. |
+| 2. Contraseñas y cuentas | Uso de contraseñas seguras, MFA y riesgos de compartir credenciales. |
+| 3. Archivos y programas | Riesgos de ejecutar programas desconocidos o descargar software de fuentes no fiables. |
+| 4. Información y recursos compartidos | Protección de documentos, carpetas compartidas y datos personales de clientes. |
+| 5. Qué hacer ante un incidente | Cómo comunicar rápidamente un correo, archivo o comportamiento sospechoso al equipo de informática. |
+
+Las sesiones serán breves y acompañadas de ejemplos reales para que los trabajadores puedan identificar situaciones similares en su trabajo diario.
+
+## Concienciación mediante una simulación
+
+Como actividad de concienciación, se puede realizar una **simulación controlada de phishing**. Los empleados recibirían un correo de prueba que imite una situación habitual de la empresa, por ejemplo, un supuesto mensaje de Recursos Humanos solicitando revisar un documento.
+
+La simulación permitiría comprobar cuántos empleados:
+
+- Abren el correo.
+- Pulsan sobre el enlace o intentan abrir el archivo.
+- Introducen sus credenciales.
+- Detectan que se trata de una simulación y la comunican al departamento correspondiente.
+
+La finalidad no sería castigar a los trabajadores, sino utilizar el resultado para mostrarles **qué podría haber ocurrido en un caso real**.
+
+Por ejemplo, después de la simulación se podría mostrar de forma controlada el recorrido de un ataque:
+
+**Correo falso → empleado abre el archivo → malware se ejecuta → el atacante obtiene acceso al equipo → intenta acceder a otros recursos → puede llegar a información de la empresa o de clientes.**
+
+De esta forma, los empleados pueden comprender que un simple clic puede convertirse en un problema de seguridad mucho mayor.
+
+## Ejemplo de actividad de concienciación
+
+También se puede realizar una pequeña demostración durante la formación. En un entorno de laboratorio aislado, se puede enseñar cómo un archivo aparentemente inofensivo puede provocar diferentes acciones cuando se ejecuta.
+
+La demostración debe realizarse únicamente sobre máquinas de prueba y sin utilizar información real de la empresa.
+
+El objetivo es que los empleados entiendan una idea sencilla:
+
+> **La seguridad de la empresa no depende únicamente del antivirus o del departamento de informática. Un error de un usuario puede ser el primer paso de un incidente de mayor gravedad.**
+
+Finalmente, se recordará a los trabajadores que **informar rápidamente de un error también es una medida de seguridad**. Si un empleado abre por accidente un archivo sospechoso, debe comunicarlo inmediatamente y no intentar borrar las evidencias ni ocultar lo ocurrido.
+
+
+
+
+
+
 
 ### 1. Prevención y concienciación
 
