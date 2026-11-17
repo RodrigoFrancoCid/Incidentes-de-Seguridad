@@ -284,7 +284,7 @@ Las principales medidas de seguridad establecidas para los puestos de trabajo so
 
 Estas normas permiten establecer una primera línea de defensa frente al incidente analizado. Sin embargo, las medidas técnicas deben complementarse con la **formación y concienciación de los empleados**, ya que el factor humano constituye uno de los principales elementos implicados en los ataques de phishing.
 
-## 2.3. — Plan de formación y concienciación
+## 2.3. Plan de formación y concienciación
 
 El objetivo del plan de formación es conseguir que los empleados de TechNova S.L. sepan identificar situaciones de riesgo y conozcan cómo actuar ante ellas. No se busca que los trabajadores sean expertos en ciberseguridad, sino que sean capaces de reconocer las amenazas más habituales y evitar errores que puedan facilitar un incidente.
 
