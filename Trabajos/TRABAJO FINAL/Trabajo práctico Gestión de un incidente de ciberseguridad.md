@@ -94,7 +94,8 @@ Si algo no encaja:
 - Nunca compartas tus credenciales.
 - Informar rápidamente de un error puede evitar que un incidente empeore.
 
-<img src=""C:\Users\rodrigo.franco\Documents\cartel phising.png"">
+<img width="447" height="698" alt="cartel phising" src="https://github.com/user-attachments/assets/e090ce48-7dc7-4f52-ad5c-956c6a0bb5e9" />
+
 
 ---
 
