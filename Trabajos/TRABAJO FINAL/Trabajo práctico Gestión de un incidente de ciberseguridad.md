@@ -115,14 +115,80 @@ Para entender estos conceptos podemos relacionarlos con situaciones sencillas de
 
 ---
 
-### 2. Detección y auditoría (auditar el seguimiento de procesos(mccc.exe))
+# 2. Detección y auditoría
 
-- Clasificar el incidente y determinar su gravedad.
-- Identificar qué sistemas y servicios pueden estar afectados.
-- Indicar qué herramientas utilizarías para detectar y monitorizar la amenaza.
-- Explicar qué registros consultarías (antivirus, firewall, sistema operativo y tráfico de red).
-- Investigar las direcciones IP y dominios sospechosos mediante técnicas OSINT.
-- Elaborar una ficha de registro del incidente.
+Una vez establecidas las medidas de prevención, el siguiente paso es detectar posibles actividades sospechosas y comprobar qué ha ocurrido en los sistemas afectados.
+
+## 2.1. Clasificación y gravedad del incidente
+
+El incidente de TechNova se clasifica como un **incidente de seguridad de alta gravedad**, ya que existe la posibilidad de que un equipo haya sido comprometido y que el atacante haya conseguido acceder a recursos internos y a información personal.
+
+La gravedad podrá modificarse durante la investigación dependiendo de las evidencias encontradas.
+
+## 2.2. Sistemas y servicios afectados
+
+Inicialmente se consideran potencialmente afectados:
+
+- 💻 Equipos Windows de los empleados.
+- 🖥️ Servidores internos.
+- 📁 Carpetas y recursos compartidos.
+- 🌐 Comunicaciones de red.
+- 👤 Cuentas y credenciales de usuarios.
+
+No se dará por confirmado que todos estos sistemas estén comprometidos. **La investigación práctica deberá determinar cuáles han sido realmente afectados.**
+
+## 2.3. Herramientas de detección y monitorización
+
+Para investigar el incidente se utilizarán herramientas que permitan observar los sistemas, procesos, archivos y comunicaciones.
+
+| Área             | Herramientas                        |
+| ---------------- | ----------------------------------- |
+| 💻 Sistema       | Visor de eventos, PowerShell, CMD   |
+| ⚙️ Procesos      | Administrador de tareas, PowerShell |
+| 🌐 Red           | `netstat`, Wireshark                |
+| 🛡️ Seguridad    | Antivirus / Windows Defender        |
+| 📁 Archivos      | Explorador, PowerShell, hashes      |
+| 🔎 Investigación | Herramientas OSINT                  |
+
+Estas herramientas permitirán obtener evidencias que posteriormente serán analizadas.
+
+## 2.4. Logs y evidencias
+
+Durante la investigación se revisarán principalmente:
+
+- Logs del antivirus.
+- Eventos de Windows.
+- Conexiones de red.
+- Procesos ejecutándose.
+- Archivos creados o modificados.
+- Accesos a recursos compartidos.
+- Actividad de las cuentas de usuario.
+
+El objetivo será establecer **qué ocurrió, cuándo ocurrió y qué sistemas estuvieron involucrados**.
+
+## 2.5. OSINT
+
+Cuando se obtengan direcciones IP, dominios u otros indicadores sospechosos, se podrá utilizar información pública para comprobar si han sido relacionados anteriormente con actividades maliciosas.
+
+La información obtenida mediante OSINT se utilizará como **indicio**, no como prueba definitiva de que un sistema sea malicioso.
+
+## 2.6. Registro del incidente
+
+Toda la información relevante se irá registrando en una ficha de incidente:
+
+| Campo            | Información                                      |
+| ---------------- | ------------------------------------------------ |
+| ID               | Identificador del incidente                      |
+| Fecha/hora       | Momento de detección                             |
+| Sistema afectado | Equipo o servicio                                |
+| Descripción      | Qué comportamiento se ha detectado               |
+| Evidencias       | Logs, archivos, capturas, conexiones, etc.       |
+| Impacto          | Posibles consecuencias                           |
+| Estado           | Abierto / En investigación / Contenido / Cerrado |
+| Responsable      | Persona encargada de la investigación            |
+
+A partir de este punto comienza la **investigación práctica del incidente**. Las evidencias obtenidas en el laboratorio serán las que permitan completar esta información.
+
 
 ### 3. Investigación y análisis
 
