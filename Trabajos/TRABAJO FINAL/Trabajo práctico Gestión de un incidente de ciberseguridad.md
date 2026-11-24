@@ -99,7 +99,7 @@ Si algo no encaja:
 
 ---
 
-## 1.5. Medidas de prevención prioritarias
+## 1.5. Explicación de conceptos de criptografía
 
 Para entender estos conceptos podemos relacionarlos con situaciones sencillas de la vida cotidiana:
 
