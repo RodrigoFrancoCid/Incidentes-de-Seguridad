@@ -1,351 +1,113 @@
 # Trabajo práctico: Gestión de un incidente de ciberseguridad
 
-## 1. Descripción del caso
+## Descripción del caso
 
-TechNova S.L., empresa dedicada a servicios tecnológicos y con aproximadamente 100 empleados, ha sufrido un incidente de ciberseguridad que podría haber comprometido varios equipos de la organización y afectar a información personal de clientes.
+Varios empleados reciben un correo electrónico aparentemente procedente del departamento de Recursos Humanos. El mensaje contiene un documento adjunto que solicita ser revisado.
 
-El incidente se inicia cuando varios trabajadores reciben un correo electrónico aparentemente enviado por el departamento de Recursos Humanos. El mensaje solicita revisar una documentación interna y contiene un archivo adjunto que aparenta ser un documento legítimo.
+Uno de los empleados abre el documento y ejecuta el contenido que contiene. Poco después comienzan a detectarse comportamientos anómalos en su equipo, incluyendo actividad de procesos desconocidos y conexiones de red hacia sistemas externos.
 
-Uno de los empleados descarga y ejecuta el archivo adjunto en su equipo corporativo. Poco después de su ejecución, el departamento de informática comienza a detectar diferentes indicadores de actividad anómala. Entre ellos se encuentran alertas generadas por el antivirus, conexiones de red hacia direcciones IP externas no habituales y actividad sospechosa relacionada con determinados procesos del sistema.
+El equipo de informática también detecta intentos de acceso a recursos compartidos de la organización. Algunas de estas ubicaciones contienen información interna y datos personales de clientes.
 
-Durante la investigación inicial también se detectan intentos de acceso a carpetas compartidas de la organización. Algunas de estas carpetas contienen documentación interna e información personal de clientes, por lo que existe la posibilidad de que el atacante haya conseguido acceder a dicha información o extraer parte de ella.
+En este momento se desconoce el alcance real del incidente, por lo que se inicia una investigación para determinar cómo se produjo la infección, qué sistemas han sido afectados, qué actividad ha realizado el atacante y si se ha producido acceso o extracción de información.
+# 1. Prevención y concienciación
 
-La empresa no dispone actualmente de un procedimiento formalizado de prevención y respuesta ante incidentes de ciberseguridad. Tampoco cuenta con un protocolo establecido para la recopilación de evidencias, gestión de incidentes, comunicación interna o actuación ante una posible brecha de datos personales.
+Antes de investigar el incidente, TechNova S.L. debe establecer unas medidas básicas para reducir la probabilidad de que vuelva a producirse. En este apartado se identifican los principales riesgos y se establecen unas normas sencillas para los trabajadores.
 
-Ante esta situación, se constituye un equipo de respuesta al incidente y se designa al responsable de ciberseguridad para coordinar las actuaciones necesarias.
+## 1.1. Identificación de riesgos y amenazas
 
-La misión del responsable de ciberseguridad será identificar el origen y alcance del incidente, recopilar y preservar las evidencias, analizar los sistemas y conexiones afectados, contener y eliminar la amenaza, determinar si se ha producido un acceso o extracción de información, recuperar los sistemas afectados y establecer medidas de prevención que reduzcan el riesgo de que el incidente vuelva a producirse.
+Los principales riesgos relacionados con el incidente son:
 
-## 2. Prevención y concienciación
-
-## 2.1. Identificación de los principales riesgos y amenazas
-
-Como responsable del equipo de ciberseguridad de **TechNova S.L.**, antes de establecer las medidas de prevención considero necesario identificar los principales riesgos a los que está expuesta la organización.
-
-El incidente analizado tiene como punto de entrada un **correo de phishing**, pero el riesgo no se limita al propio correo. Una vez que el empleado ejecuta el archivo malicioso, pueden producirse diferentes consecuencias: compromiso del equipo, robo de credenciales, acceso a recursos compartidos, comunicación con servidores externos y posible exposición de información personal.
-
-Los principales riesgos identificados son los siguientes:
-
-| ID | Riesgo / amenaza | Descripción | Posible consecuencia |
-|---|---|---|---|
-| R1 | **Phishing** | Correos fraudulentos que imitan comunicaciones legítimas de la empresa para engañar a los empleados. | Ejecución de malware, robo de credenciales o acceso inicial a la red. |
-| R2 | **Ingeniería social** | Manipulación de los empleados para conseguir que realicen acciones inseguras. | Entrega de información, apertura de archivos o acceso no autorizado. |
-| R3 | **Malware** | Ejecución de software malicioso mediante archivos adjuntos o enlaces. | Compromiso del equipo, robo de información y comunicaciones con servidores externos. |
-| R4 | **Compromiso de credenciales** | Obtención o utilización ilegítima de las credenciales de un empleado. | Acceso a sistemas, cuentas y carpetas compartidas. |
-| R5 | **Acceso no autorizado a recursos compartidos** | Utilización de un equipo comprometido para intentar acceder a carpetas o recursos de otros sistemas. | Acceso, modificación o extracción de información. |
-| R6 | **Exfiltración de información** | Extracción de documentos o datos desde los sistemas de la empresa hacia un sistema externo. | Pérdida de confidencialidad y posible brecha de datos personales. |
-| R7 | **Conexiones maliciosas** | Comunicación de equipos comprometidos con direcciones IP o dominios externos sospechosos. | Control remoto, descarga de malware o envío de información. |
-| R8 | **Falta de monitorización** | Ausencia de mecanismos suficientes para detectar y analizar actividad anómala. | Mayor tiempo de permanencia del atacante y dificultad para investigar el incidente. |
-| R9 | **Falta de procedimientos de respuesta** | La empresa no dispone de un protocolo formal para gestionar incidentes. | Respuesta desorganizada, pérdida de evidencias y mayor impacto. |
-| R10 | **Falta de formación del personal** | Los empleados pueden desconocer cómo identificar y comunicar amenazas. | Mayor probabilidad de éxito de ataques de phishing e ingeniería social. |
-
-### Priorización de los riesgos
-
-No todos los riesgos tienen la misma importancia. En este incidente considero prioritarios aquellos que pueden provocar directamente la entrada del atacante o facilitar su permanencia dentro de la organización.
-
-#### Riesgos críticos/prioritarios
-
-- **R1 — Phishing**
-- **R3 — Malware**
-- **R4 — Compromiso de credenciales**
-- **R5 — Acceso no autorizado a recursos compartidos**
-- **R6 — Exfiltración de información**
-
-#### Riesgos importantes
-
-- **R7 — Conexiones maliciosas**
-- **R8 — Falta de monitorización**
-- **R9 — Falta de procedimientos**
-- **R10 — Falta de formación**
-
-El **phishing** se considera el riesgo inicial más relevante en el escenario planteado, ya que constituye el mecanismo utilizado para conseguir que un empleado ejecute el archivo malicioso. Sin embargo, la gravedad del incidente aumenta debido a los riesgos posteriores relacionados con el compromiso del equipo, el acceso a recursos internos y la posible extracción de información.
-
-### Relación entre los riesgos
-
-En este caso los riesgos no se producen de forma aislada, sino que forman una cadena:
-
-```text
-Phishing
-   ↓
-Ingeniería social
-   ↓
-Ejecución del malware
-   ↓
-Compromiso del equipo
-   ↓
-Posible robo de credenciales
-   ↓
-Acceso a recursos compartidos
-   ↓
-Comunicación con sistemas externos
-   ↓
-Posible extracción de información
-```
-
-Esta relación será importante durante el resto del trabajo, ya que las medidas de prevención y las técnicas de detección deberán intentar **romper esta cadena en diferentes puntos**.
-
-## 2.2. Normas de seguridad para los puestos de trabajo
-
-Como responsable del equipo de ciberseguridad de **TechNova S.L.**, se establecen una serie de normas de seguridad destinadas a reducir la probabilidad de que los puestos de trabajo sean utilizados como punto de entrada para ataques informáticos.
-
-Estas medidas están directamente relacionadas con los riesgos identificados en el apartado anterior, especialmente con el phishing, la ejecución de malware, el robo de credenciales y el acceso no autorizado a recursos internos.
-
-### 2.2.1. Uso seguro del correo electrónico
-
-Los empleados deberán aplicar las siguientes medidas al utilizar el correo corporativo:
-
-- No abrir archivos adjuntos procedentes de remitentes desconocidos o sospechosos.
-- Comprobar cuidadosamente la dirección real del remitente y no únicamente el nombre mostrado.
-- No acceder a enlaces incluidos en correos sospechosos.
-- Comprobar el contexto y el contenido del mensaje antes de realizar cualquier acción.
-- No proporcionar contraseñas, códigos de verificación ni información confidencial mediante correo electrónico.
-- Ante cualquier mensaje sospechoso, deberá utilizarse el procedimiento establecido para comunicarlo al departamento de ciberseguridad.
-- Los archivos ejecutables o documentos que soliciten habilitar macros o ejecutar contenido deberán tratarse como potencialmente peligrosos.
-
-En el caso analizado, estas medidas habrían permitido reducir considerablemente la probabilidad de que el empleado ejecutase el archivo malicioso recibido mediante phishing.
-
----
-
-### 2.2.2. Gestión de contraseñas y autenticación
-
-Los usuarios deberán utilizar contraseñas robustas y diferentes para los distintos servicios corporativos.
-
-Se establecen las siguientes normas:
-
-- No compartir contraseñas con otros trabajadores.
-- No almacenar contraseñas en documentos de texto sin protección.
-- No utilizar contraseñas relacionadas con información personal fácilmente identificable.
-- No reutilizar contraseñas corporativas en servicios personales.
-- Utilizar gestores de contraseñas autorizados por la empresa cuando sea necesario.
-- Activar autenticación multifactor (MFA) en los servicios que lo permitan.
-- Cambiar inmediatamente las credenciales cuando exista sospecha de compromiso.
-
-Estas medidas tienen como objetivo reducir el impacto de un posible robo de credenciales durante un ataque.
-
----
-
-### 2.2.3. Instalación y ejecución de software
-
-Los empleados no podrán instalar software por iniciativa propia en los equipos corporativos.
-
-Se establecen las siguientes medidas:
-
-- Las aplicaciones deberán proceder de fuentes oficiales y autorizadas.
-- La instalación de software deberá ser realizada o autorizada por el departamento de informática.
-- No se ejecutarán programas descargados de páginas desconocidas.
-- No se utilizarán cracks, activadores ni software de procedencia dudosa.
-- Los usuarios no deberán disponer de privilegios administrativos innecesarios.
-- Los archivos descargados de Internet deberán analizarse antes de su ejecución cuando exista cualquier duda sobre su procedencia.
-
-Esta medida resulta especialmente importante en el incidente investigado, ya que el ataque se inicia mediante la ejecución de un archivo malicioso.
-
----
-
-### 2.2.4. Actualizaciones y protección del sistema
-
-Los sistemas operativos y aplicaciones deberán mantenerse actualizados.
-
-La empresa deberá garantizar:
-
-- Actualizaciones de seguridad del sistema operativo.
-- Actualización periódica de aplicaciones.
-- Antivirus o solución EDR activa.
-- Actualización de las bases de datos de detección.
-- Firewall activo.
-- Desactivación de servicios innecesarios.
-- Revisión periódica de software instalado.
-
-Los empleados no deberán desactivar el antivirus, firewall u otros mecanismos de protección establecidos por el departamento de informática.
-
----
-
-### 2.2.5. Uso de dispositivos externos
-
-El uso de dispositivos USB y otros medios extraíbles deberá estar controlado.
-
-Se establecen las siguientes normas:
-
-- No conectar dispositivos USB desconocidos.
-- No utilizar dispositivos encontrados o pertenecientes a terceros.
-- Analizar los dispositivos autorizados antes de utilizarlos.
-- No ejecutar automáticamente programas contenidos en dispositivos externos.
-- Evitar almacenar información corporativa sensible en dispositivos extraíbles sin autorización.
-- En caso de pérdida de un dispositivo corporativo, deberá comunicarse inmediatamente al departamento de informática.
-
----
-
-### 2.2.6. Protección de la información
-
-Los trabajadores deberán aplicar medidas para evitar la exposición accidental o intencionada de información corporativa.
-
-Entre ellas:
-
-- Bloquear el equipo cuando el usuario se ausente de su puesto.
-- No dejar documentos confidenciales a la vista.
-- No enviar información corporativa a cuentas personales.
-- No almacenar información sensible en servicios externos no autorizados.
-- Utilizar los recursos compartidos únicamente cuando sean necesarios.
-- Respetar los permisos establecidos para cada usuario.
-- Eliminar correctamente documentos que contengan información sensible cuando ya no sean necesarios.
-
-La información personal de clientes deberá recibir especial protección debido a las posibles consecuencias legales y de seguridad derivadas de una exposición.
-
----
-
-### 2.2.7. Uso de recursos compartidos
-
-El acceso a carpetas y recursos compartidos deberá realizarse siguiendo el principio de mínimo privilegio.
-
-Cada trabajador tendrá únicamente los permisos necesarios para desarrollar sus funciones.
-
-Se deberán aplicar las siguientes medidas:
-
-- No compartir carpetas con permisos superiores a los necesarios.
-- Revisar periódicamente los permisos.
-- Evitar permisos de escritura cuando únicamente sea necesario consultar información.
-- Registrar y monitorizar accesos relevantes.
-- Revocar inmediatamente los permisos de usuarios que abandonen la empresa o cambien de puesto.
-- Separar la información por departamentos cuando sea necesario.
-
-Esta medida es especialmente relevante en el incidente actual, ya que se han detectado intentos de acceso a carpetas compartidas.
-
----
-
-### 2.2.8. Comunicación de incidentes
-
-Todos los empleados deberán comunicar inmediatamente cualquier comportamiento anómalo.
-
-Algunos ejemplos son:
-
-- Recepción de un correo sospechoso.
-- Apertura accidental de un archivo sospechoso.
-- Aparición de ventanas inesperadas.
-- Antivirus mostrando una alerta.
-- Equipo funcionando de manera anormal.
-- Archivos que aparecen, desaparecen o cambian de nombre.
-- Solicitudes inesperadas de credenciales.
-- Conexiones o programas desconocidos.
-
-Los empleados no deberán intentar eliminar por su cuenta posibles evidencias ni modificar el equipo afectado si existe sospecha de un incidente.
-
-En su lugar, deberán informar al departamento de ciberseguridad siguiendo el procedimiento establecido.
-
----
-
-### 2.2.9. Principio de mínimo privilegio
-
-Los usuarios deberán disponer únicamente de los permisos necesarios para realizar sus funciones.
-
-Los equipos de los empleados no deberán utilizar cuentas con privilegios administrativos de forma habitual.
-
-Cuando sea necesario realizar una tarea administrativa, deberá utilizarse una cuenta autorizada específicamente para ello.
-
-Esta medida permite limitar el impacto de un posible malware, ya que el compromiso de una cuenta con privilegios reducidos dificulta que el atacante pueda realizar determinadas modificaciones en el sistema.
-
----
-
-### 2.2.10. Monitorización y auditoría
-
-Los equipos corporativos deberán disponer de mecanismos que permitan detectar actividad anómala.
-
-Entre los mecanismos previstos se encuentran:
-
-- Registro de eventos de Windows.
-- Antivirus o EDR.
-- Firewall.
-- Monitorización de conexiones de red.
-- Registro de procesos.
-- Auditoría de accesos a recursos compartidos.
-- Herramientas de monitorización centralizada cuando estén disponibles.
-
-La información obtenida mediante estos mecanismos será fundamental para investigar incidentes como el descrito en este trabajo.
-
-En particular, se realizará seguimiento de procesos considerados relevantes para la investigación, entre ellos `mccc.exe`, analizando su ejecución, ubicación, hash, procesos relacionados y conexiones de red.
-
----
-
-### 2.2.11. Resumen de las medidas
-
-Las principales medidas de seguridad establecidas para los puestos de trabajo son:
-
-| Área | Medida principal | Riesgo reducido |
+| Riesgo | Descripción | Consecuencia |
 |---|---|---|
-| Correo | Formación y detección de phishing | Phishing |
-| Contraseñas | Contraseñas robustas + MFA | Robo de credenciales |
-| Software | Instalación controlada | Malware |
-| Actualizaciones | Parches de seguridad | Explotación de vulnerabilidades |
-| Antivirus | Protección activa | Malware |
-| Firewall | Control de conexiones | Comunicaciones maliciosas |
-| USB | Control de dispositivos externos | Malware |
-| Recursos compartidos | Mínimo privilegio | Acceso no autorizado |
-| Información | Protección de datos sensibles | Exfiltración |
-| Monitorización | Logs y seguimiento de procesos | Detección tardía |
-| Incidentes | Comunicación inmediata | Propagación y pérdida de evidencias |
+| Phishing | Correos que imitan comunicaciones legítimas. | Robo de credenciales o infección. |
+| Malware | Ejecución de archivos maliciosos. | Compromiso del equipo. |
+| Robo de credenciales | Obtención de usuarios y contraseñas. | Acceso no autorizado. |
+| Acceso a recursos compartidos | Uso de un equipo comprometido para acceder a carpetas internas. | Acceso o robo de información. |
+| Exfiltración | Envío de información hacia sistemas externos. | Pérdida de confidencialidad. |
+| Conexiones maliciosas | Comunicación con IPs o dominios sospechosos. | Control remoto o transferencia de información. |
+| Error humano | Falta de conocimientos o incumplimiento de las normas. | Facilita el éxito del ataque. |
 
-Estas normas permiten establecer una primera línea de defensa frente al incidente analizado. Sin embargo, las medidas técnicas deben complementarse con la **formación y concienciación de los empleados**, ya que el factor humano constituye uno de los principales elementos implicados en los ataques de phishing.
+---
 
-## 2.3. Plan de formación y concienciación
+## 1.2. Normas de seguridad para los puestos de trabajo
 
-El objetivo del plan de formación es conseguir que los empleados de TechNova S.L. sepan identificar situaciones de riesgo y conozcan cómo actuar ante ellas. No se busca que los trabajadores sean expertos en ciberseguridad, sino que sean capaces de reconocer las amenazas más habituales y evitar errores que puedan facilitar un incidente.
+Los trabajadores de TechNova deberán cumplir unas normas básicas:
 
-## Plan de formación
+- No abrir archivos adjuntos sospechosos ni pulsar enlaces desconocidos.
+- Comprobar el remitente antes de responder a un correo.
+- No introducir credenciales en páginas no verificadas.
+- Utilizar contraseñas seguras y diferentes.
+- Activar la autenticación multifactor cuando esté disponible.
+- No instalar programas sin autorización.
+- Mantener actualizado el sistema y el antivirus.
+- No conectar dispositivos USB desconocidos.
+- Bloquear el equipo cuando el puesto quede desatendido.
+- No compartir contraseñas ni cuentas.
+- Utilizar únicamente los recursos compartidos necesarios para el trabajo.
+- Comunicar inmediatamente cualquier comportamiento extraño o posible incidente.
 
-La formación se realizará de forma sencilla y práctica, dividida en varias sesiones:
+Una norma especialmente importante será:
 
-| Sesión | Contenido |
+> **Ante la duda, no interactuar con el archivo o enlace y comunicarlo al departamento de informática.**
+
+---
+
+## 1.3. Plan de formación y concienciación
+
+La formación será breve y práctica, centrada principalmente en los riesgos que han provocado el incidente.
+
+| Formación | Contenido |
 |---|---|
-| 1. Phishing | Cómo reconocer correos falsos, enlaces sospechosos y archivos adjuntos peligrosos. |
-| 2. Contraseñas y cuentas | Uso de contraseñas seguras, MFA y riesgos de compartir credenciales. |
-| 3. Archivos y programas | Riesgos de ejecutar programas desconocidos o descargar software de fuentes no fiables. |
-| 4. Información y recursos compartidos | Protección de documentos, carpetas compartidas y datos personales de clientes. |
-| 5. Qué hacer ante un incidente | Cómo comunicar rápidamente un correo, archivo o comportamiento sospechoso al equipo de informática. |
+| Phishing | Identificar correos y archivos sospechosos. |
+| Contraseñas | Uso correcto de contraseñas y MFA. |
+| Malware | Riesgos de ejecutar archivos desconocidos. |
+| Información | Protección de documentos y recursos compartidos. |
+| Incidentes | Cómo y cuándo comunicar un problema. |
 
-Las sesiones serán breves y acompañadas de ejemplos reales para que los trabajadores puedan identificar situaciones similares en su trabajo diario.
+Como actividad de concienciación se realizará una **simulación controlada de phishing**. Se enviará un correo ficticio similar a uno que podría recibir un empleado y se comprobará si los trabajadores detectan el engaño.
 
-## Concienciación mediante una simulación
+Después de la simulación se mostrará cómo un simple error puede iniciar una cadena de ataque:
 
-Como actividad de concienciación, se puede realizar una **simulación controlada de phishing**. Los empleados recibirían un correo de prueba que imite una situación habitual de la empresa, por ejemplo, un supuesto mensaje de Recursos Humanos solicitando revisar un documento.
+**Abrir archivo → ejecutar malware → comprometer el equipo → acceder a recursos → posible robo de información.**
 
-La simulación permitiría comprobar cuántos empleados:
+## 1.4. Material de concienciación
 
-- Abren el correo.
-- Pulsan sobre el enlace o intentan abrir el archivo.
-- Introducen sus credenciales.
-- Detectan que se trata de una simulación y la comunican al departamento correspondiente.
+---
 
-La finalidad no sería castigar a los trabajadores, sino utilizar el resultado para mostrarles **qué podría haber ocurrido en un caso real**.
+Se elaborará un pequeño cartel para colocar en los puestos de trabajo con las principales recomendaciones:
 
-Por ejemplo, después de la simulación se podría mostrar de forma controlada el recorrido de un ataque:
+### ⚠️ ANTES DE HACER CLIC, PIENSA
 
-**Correo falso → empleado abre el archivo → malware se ejecuta → el atacante obtiene acceso al equipo → intenta acceder a otros recursos → puede llegar a información de la empresa o de clientes.**
+**¿Conozco al remitente?**  
+**¿Esperaba este archivo?**  
+**¿El enlace parece legítimo?**  
+**¿Me están pidiendo una contraseña o información sensible?**
 
-De esta forma, los empleados pueden comprender que un simple clic puede convertirse en un problema de seguridad mucho mayor.
+Si algo no encaja:
 
-## Ejemplo de actividad de concienciación
+**NO HAGAS CLIC → NO ABRAS EL ARCHIVO → AVISA A INFORMÁTICA**
 
-También se puede realizar una pequeña demostración durante la formación. En un entorno de laboratorio aislado, se puede enseñar cómo un archivo aparentemente inofensivo puede provocar diferentes acciones cuando se ejecuta.
+### Recuerda
 
-La demostración debe realizarse únicamente sobre máquinas de prueba y sin utilizar información real de la empresa.
+- Un correo puede parecer completamente legítimo y ser falso.
+- Un archivo aparentemente normal puede contener malware.
+- Nunca compartas tus credenciales.
+- Informar rápidamente de un error puede evitar que un incidente empeore.
 
-El objetivo es que los empleados entiendan una idea sencilla:
+---
 
-> **La seguridad de la empresa no depende únicamente del antivirus o del departamento de informática. Un error de un usuario puede ser el primer paso de un incidente de mayor gravedad.**
+## 1.5. Medidas de prevención prioritarias
 
-Finalmente, se recordará a los trabajadores que **informar rápidamente de un error también es una medida de seguridad**. Si un empleado abre por accidente un archivo sospechoso, debe comunicarlo inmediatamente y no intentar borrar las evidencias ni ocultar lo ocurrido.
+A partir del incidente analizado, las medidas prioritarias para TechNova serán:
 
-
-
-
-
-
-
-### 1. Prevención y concienciación
-
-- Identificar los principales riesgos y amenazas.
-- Establecer normas de seguridad para los puestos de trabajo.
-- Diseñar un plan de formación y concienciación para los empleados.
-- Crear un cartel sobre phishing y una guía de buenas prácticas.
-- Explicar la utilidad del cifrado simétrico y asimétrico, las funciones hash, los certificados digitales, las firmas electrónicas, las PKI y Diffie-Hellman.
+1. Formación periódica de los empleados.
+2. Simulaciones de phishing.
+3. Autenticación multifactor.
+4. Actualización de sistemas y aplicaciones.
+5. Antivirus/EDR correctamente configurado.
+6. Control de permisos sobre carpetas compartidas.
+7. Monitorización de procesos y conexiones de red.
+8. Procedimiento formal para comunicar y responder ante incidentes.
 
 ### 2. Detección y auditoría (auditar el seguimiento de procesos(mccc.exe))
 
