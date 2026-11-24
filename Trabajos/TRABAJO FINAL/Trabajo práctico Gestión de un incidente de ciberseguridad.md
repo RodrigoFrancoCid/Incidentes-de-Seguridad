@@ -145,7 +145,7 @@ Para investigar el incidente se utilizarán herramientas que permitan observar l
 | ---------------- | ----------------------------------- |
 | 💻 Sistema       | Visor de eventos, PowerShell, CMD   |
 | ⚙️ Procesos      | Administrador de tareas, PowerShell |
-| 🌐 Red           | `netstat`, Wireshark                |
+| 🌐 Red           | netstat, Wireshark                |
 | 🛡️ Seguridad    | Antivirus / Windows Defender        |
 | 📁 Archivos      | Explorador, PowerShell, hashes      |
 | 🔎 Investigación | Herramientas OSINT                  |
