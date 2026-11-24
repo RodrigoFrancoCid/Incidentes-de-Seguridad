@@ -94,20 +94,25 @@ Si algo no encaja:
 - Nunca compartas tus credenciales.
 - Informar rápidamente de un error puede evitar que un incidente empeore.
 
+<img src=""C:\Users\rodrigo.franco\Documents\cartel phising.png"">
+
 ---
 
 ## 1.5. Medidas de prevención prioritarias
 
-A partir del incidente analizado, las medidas prioritarias para TechNova serán:
+Para entender estos conceptos podemos relacionarlos con situaciones sencillas de la vida cotidiana:
 
-1. Formación periódica de los empleados.
-2. Simulaciones de phishing.
-3. Autenticación multifactor.
-4. Actualización de sistemas y aplicaciones.
-5. Antivirus/EDR correctamente configurado.
-6. Control de permisos sobre carpetas compartidas.
-7. Monitorización de procesos y conexiones de red.
-8. Procedimiento formal para comunicar y responder ante incidentes.
+| Concepto | ¿Para qué sirve? | Ejemplo cotidiano |
+|---|---|---|
+| 🟦 **Cifrado simétrico** | 🔐 Protege información utilizando **la misma clave para cifrar y descifrar**. | 🗝️ **Una caja con una llave:** la misma llave sirve para cerrar y abrir la caja. |
+| 🟪 **Cifrado asimétrico** | 🔑 Utiliza **dos claves diferentes**: una pública y otra privada. | 📬 **Un buzón:** cualquiera puede introducir una carta, pero solo el dueño tiene la llave para abrirlo. |
+| #️⃣ **Hash** | 🛡️ Comprueba que un archivo **no ha sido modificado**. | 👆 **Una huella dactilar:** permite identificar algo mediante una "huella" única. |
+| 📜 **Certificado digital** | ✅ Verifica la **identidad** de una persona, empresa o página web. | 🪪 **Un DNI:** permite comprobar que una persona es realmente quien dice ser. |
+| ✍️ **Firma electrónica** | 🖊️ Permite verificar **quién firma** y la **integridad del documento**. | 📝 **Firmar un contrato:** demuestra quién lo ha firmado y permite comprobar si ha sido alterado. |
+| 🏛️ **PKI** | 🔐 Gestiona **certificados digitales, claves y relaciones de confianza**. | 🏢 **Una oficina que valida documentos:** se encarga de comprobar que los documentos y acreditaciones son válidos. |
+| 🔄 **Diffie-Hellman** | 🤝 Permite establecer una **clave secreta compartida** a través de una comunicación que puede ser observada. | 🤫 **Dos personas acuerdan una contraseña sin decirla en voz alta:** ambas terminan con la misma clave sin transmitirla directamente. |
+
+---
 
 ### 2. Detección y auditoría (auditar el seguimiento de procesos(mccc.exe))
 
