@@ -59,14 +59,6 @@
 
 8. [Conclusiones](#conclusiones)
 
-9. [Herramientas utilizadas](#herramientas-utilizadas)
-
-10. [Evidencias prácticas](#evidencias-prácticas)
-
-11. [Fuentes](#fuentes)
-
-12. [Anexo — Resumen de las pruebas realizadas](#anexo--resumen-de-las-pruebas-realizadas)
-
 ---
 
 # Trabajo práctico: Gestión de un incidente de ciberseguridad
