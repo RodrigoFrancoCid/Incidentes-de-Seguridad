@@ -9,21 +9,6 @@
 
 ---
 
-### Descripción del trabajo
-
-Este trabajo presenta un conjunto de actividades teóricas y prácticas relacionadas con la prevención, detección, investigación y respuesta ante incidentes de ciberseguridad.
-
-La parte práctica se ha desarrollado en un laboratorio controlado utilizando máquinas virtuales y herramientas reales de seguridad, incluyendo GnuPG, SHA-256, Apache, OpenSSL y Wireshark.
-
-Las principales prácticas realizadas son:
-
-- Cifrado y descifrado mediante criptografía asimétrica con GPG.
-- Comprobación de integridad mediante SHA-256.
-- Configuración de un servidor HTTPS mediante Apache y un certificado digital.
-- Análisis mediante Wireshark de las diferencias entre HTTP y HTTPS.
-
----
-
 # Índice
 
 1. [Introducción](#introducción)
