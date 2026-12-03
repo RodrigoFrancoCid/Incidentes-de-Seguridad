@@ -398,8 +398,10 @@ Este valor permite comprobar posteriormente que el contenido del archivo no ha c
 
 **Captura: `5-hash de clave publica.png`**
 
+<img src="capturas/practica GPG/5- hash de clave publica.png"></img>
+
 ```markdown
-![Hash SHA-256 de la clave pública](RUTA_DE_LA_IMAGEN)
+![Hash SHA-256 de la clave pública](/capturas)
 ```
 
 El hash no permite recuperar el contenido original del archivo. Su utilidad consiste en disponer de una huella que permita detectar modificaciones.
