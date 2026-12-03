@@ -419,7 +419,7 @@ El hash no permite recuperar el contenido original del archivo. Su utilidad cons
 En la práctica GPG se creó el archivo:
 
 ```text
-documento_confidencial.txt
+mesnaje-secreto.txt
 ```
 
 Posteriormente se cifró utilizando la clave pública del destinatario.
@@ -427,7 +427,7 @@ Posteriormente se cifró utilizando la clave pública del destinatario.
 El resultado fue un archivo cifrado:
 
 ```text
-documento_confidencial.txt.asc
+mesnaje-secreto.txt.cifrado
 ```
 
 El contenido cifrado no se utilizó directamente como información legible, sino que fue necesario disponer de la clave privada correspondiente para recuperar el contenido original.
@@ -435,11 +435,11 @@ El contenido cifrado no se utilizó directamente como información legible, sino
 ### Proceso realizado
 
 ```text
-documento_confidencial.txt
+mensaje-secreto.txt
           |
           | clave pública
           v
-documento_confidencial.txt.asc
+mesnaje-secreto.txt.cifrado
           |
           | transferencia
           v
@@ -447,7 +447,7 @@ documento_confidencial.txt.asc
           |
           | clave privada
           v
-documento original
+mesnaje-secreto.txt.descifrado
 ```
 
 ### Evidencias
