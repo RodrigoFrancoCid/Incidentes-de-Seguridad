@@ -528,7 +528,7 @@ La página contenía un formulario de inicio de sesión con campos para introduc
 
 **Evidencia: creación del archivo login.html**
 
-<img src="capturas/practica GPG/1-creamos login.html.png"></img>
+<img src="capturas/practica HTTP-HTTPS/1-creamos login.html.png"></img>
 
 ### 2. Acceso desde la máquina cliente
 
@@ -542,7 +542,7 @@ Se comprobó que la página se mostraba correctamente desde el equipo cliente.
 
 **Evidencia: acceso a la página desde el cliente**
 
-<img src="capturas/practica GPG/2- abrimos el login.png"></img>
+<img src="capturas/practica HTTP-HTTPS/2- abrimos el login.png"></img>
 
 ### 3. Captura de la petición POST con Wireshark
 
@@ -554,7 +554,7 @@ En la captura fue posible observar el contenido enviado por el formulario, inclu
 
 **Evidencia: captura HTTP mediante Wireshark**
 
-<img src="capturas/practica GPG/3- prueba wireshark http.png"></img>
+<img src="capturas/practica HTTP-HTTPS/3- prueba wireshark http.png"></img>
 
 Esta prueba demuestra que, cuando se utiliza HTTP, la información transmitida no está cifrada y puede quedar expuesta a cualquier persona que consiga capturar el tráfico de red.
 
@@ -589,7 +589,7 @@ Se generaron dos archivos:
 
 **Evidencia: creación del certificado**
 
-<img src="capturas/practica GPG/4-creamos certidicado para https.png"></img>
+<img src="capturas/practica HTTP-HTTPS/4-creamos certidicado para https.png"></img>
 
 ### 2. Configuración del certificado en Apache
 
@@ -606,7 +606,7 @@ De esta forma, Apache quedó configurado para utilizar nuestro propio certificad
 
 **Evidencia: modificación de la configuración de Apache**
 
-<img src="capturas/practica GPG/5- cambiamos el certidicado de apache.png"></img>
+<img src="capturas/practica HTTP-HTTPS/5- cambiamos el certidicado de apache.png"></img>
 
 ### 3. Acceso a la página mediante HTTPS
 
@@ -620,7 +620,7 @@ Se comprobó que la página se cargaba correctamente mediante el protocolo segur
 
 **Evidencia: acceso a la página mediante HTTPS**
 
-<img src="capturas/practica GPG/6-abrimos la web https.png"></img>
+<img src="capturas/practica HTTP-HTTPS/6-abrimos la web https.png"></img>
 
 ### 4. Comprobación del certificado
 
@@ -641,7 +641,7 @@ Por tanto, el aviso del navegador no significa que Apache no esté utilizando HT
 
 **Evidencia: comprobación de nuestro certificado**
 
-<img src="capturas/practica GPG/7-certificado creado nuestro.png"></img>
+<img src="capturas/practica HTTP-HTTPS/7-certificado creado nuestro.png"></img>
 
 ---
 
@@ -674,7 +674,7 @@ Application Data
 
 **Evidencia: captura HTTPS mediante Wireshark**
 
-<img src="capturas/practica GPG/8-wireshrak resultado https.png"></img>
+<img src="capturas/practica HTTP-HTTPS/8-wireshrak resultado https.png"></img>
 
 A diferencia de la práctica HTTP, no aparece el contenido del formulario como texto legible.
 
