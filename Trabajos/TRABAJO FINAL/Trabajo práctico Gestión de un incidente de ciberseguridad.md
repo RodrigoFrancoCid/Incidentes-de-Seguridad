@@ -398,9 +398,7 @@ Este valor permite comprobar posteriormente que el contenido del archivo no ha c
 
 **Captura: `5-hash de clave publica.png`**
 
-```markdown
 <img src="capturas/practica GPG/5- hash de clave publica.png"></img>
-```
 
 El hash no permite recuperar el contenido original del archivo. Su utilidad consiste en disponer de una huella que permita detectar modificaciones.
 
@@ -446,152 +444,198 @@ mesnaje-secreto.txt.descifrado
 
 **Creación de las claves:**
 
-```markdown
-![Creación del par de claves GPG](RUTA/1-creamos-la-claves.png)
-```
+<img src="capturas/practica GPG/1-creamos la claves.png"></img>
 
 **Comprobación de clave pública y privada:**
 
-```markdown
-![Claves pública y privada](RUTA/2-clave-pub-y-priv.png)
-```
+<img src="capturas/practica GPG/2 clave pub y priv.png"></img>
 
 **Exportación de la clave pública:**
 
-```markdown
-![Exportación de la clave pública](RUTA/3-export-clave-publica.png)
-```
+<img src="capturas/practica GPG/3-export clave publica.png"></img>
 
-**Importación y comprobación en el segundo equipo:**
+**envío de la clave:**
 
-```markdown
-![Importación y comprobación de la clave](RUTA/7-importamos-verificamos.png)
-```
+<img src="capturas/practica GPG/6- enviamos clave publica.png"></img>
+
+**comprobación en el segundo equipo:**
+
+<img src="capturas/practica GPG/7- verificamos.png"></img>
+
+**Importación de la clave:**
+
+<img src="capturas/practica GPG/8- importamos clave y mostramos.png"></img>
 
 **Creación y cifrado del mensaje:**
 
-```markdown
-![Cifrado del documento](RUTA/8-creamos-mensaje-y-encriptamos.png)
-```
+<img src="capturas/practica GPG/9- creamos mensaje y encriptamos.png"></img>
 
 **Transferencia del archivo cifrado:**
 
-```markdown
-![Transferencia del archivo cifrado](RUTA/10-pasamos-el-mensaje-cifrado.png)
-```
+<img src="capturas/practica GPG/10- enviamos el mesaje cifrado.png"></img>
 
 **Descifrado con la clave privada:**
 
-```markdown
-![Descifrado del archivo](RUTA/11-descencriptamos.png)
-```
+<img src="capturas/practica GPG/11- desencriptamos.png"></img>
 
 **Resultado final:**
 
-```markdown
-![Resultado del descifrado](RUTA/12-Resultado.png)
-```
+<img src="capturas/practica GPG/12- Resultado.png"></img>
 
 ---
 
-## 3.4. Análisis de las comunicaciones
+## 3.4. Análisis de las comunicaciones mediante HTTP
 
-Una segunda práctica permitió analizar la diferencia entre HTTP y HTTPS.
+Para comprobar los riesgos de transmitir información sin cifrar, se realizó una primera práctica utilizando HTTP.
 
-Se creó una página de login utilizando Apache.
+### 1. Creación de la página de login
 
-La página se utilizó inicialmente mediante:
+En la máquina servidor (`10.0.0.20`) se creó una página web llamada `login.html` dentro del directorio utilizado por Apache para publicar contenido web:
+
+```text
+/var/www/html/login.html
+```
+
+La página contenía un formulario de inicio de sesión con campos para introducir un usuario y una contraseña ficticios.
+
+**Evidencia: creación del archivo login.html**
+
+<img src="capturas/practica GPG/1-creamos login.html.png"></img>
+
+### 2. Acceso desde la máquina cliente
+
+Desde la segunda máquina Kali (`10.0.0.10`) se abrió un navegador y se accedió a la página mediante la siguiente dirección:
 
 ```text
 http://10.0.0.20/login.html
 ```
 
-Se introdujeron datos ficticios en el formulario y se capturó el tráfico mediante Wireshark.
+Se comprobó que la página se mostraba correctamente desde el equipo cliente.
 
-El resultado permitió observar la petición HTTP y los datos enviados por el formulario.
+**Evidencia: acceso a la página desde el cliente**
 
-### Evidencia HTTP
+<img src="capturas/practica GPG/2- abrimos el login.png"></img>
 
-```markdown
-![Captura de Wireshark mostrando los datos HTTP](RUTA/3-prueba-wireshark-http.png)
-```
+### 3. Captura de la petición POST con Wireshark
 
-Esta prueba demuestra el riesgo de transmitir información sensible mediante HTTP sin cifrado.
+Con la página funcionando, se utilizó Wireshark para capturar el tráfico de red generado al enviar el formulario.
+
+Al introducir los datos ficticios y pulsar el botón de acceso, se generó una petición HTTP POST.
+
+En la captura fue posible observar el contenido enviado por el formulario, incluyendo el usuario y la contraseña introducidos.
+
+**Evidencia: captura HTTP mediante Wireshark**
+
+<img src="capturas/practica GPG/3- prueba wireshark http.png"></img>
+
+Esta prueba demuestra que, cuando se utiliza HTTP, la información transmitida no está cifrada y puede quedar expuesta a cualquier persona que consiga capturar el tráfico de red.
 
 ---
 
-## 3.5. Configuración de HTTPS
+## 3.5. Configuración de HTTPS mediante un certificado digital
 
-Posteriormente se creó un certificado autofirmado mediante OpenSSL.
+Después de comprobar los riesgos de HTTP, se configuró Apache para permitir el acceso a la misma página mediante HTTPS.
 
-Se utilizó:
+### 1. Creación del certificado autofirmado
+
+En la máquina servidor se utilizó OpenSSL para generar un certificado autofirmado y su correspondiente clave privada.
+
+El comando utilizado fue:
 
 ```bash
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 -keyout /etc/ssl/private/laboratorio.key \
 -out /etc/ssl/certs/laboratorio.crt
 ```
 
-El certificado y la clave privada fueron utilizados para configurar Apache.
+Durante el proceso se introdujeron los datos solicitados para generar el certificado. Como nombre común (Common Name) se utilizó la dirección IP del servidor, localidad y provincia: Madrid y el resto se dejó en blanco:
 
-La configuración de Apache se modificó para utilizar:
+```text
+10.0.0.20
+```
+
+Se generaron dos archivos:
+
+- `laboratorio.key`: clave privada utilizada por Apache.
+- `laboratorio.crt`: certificado digital utilizado durante la conexión HTTPS.
+
+**Evidencia: creación del certificado**
+
+<img src="capturas/practica GPG/4-creamos certidicado para https.png"></img>
+
+### 2. Configuración del certificado en Apache
+
+Una vez generado el certificado, se modificó la configuración SSL de Apache para utilizar los archivos creados anteriormente.
+
+Se sustituyeron las rutas del certificado y de la clave privada por las siguientes:
 
 ```text
 SSLCertificateFile /etc/ssl/certs/laboratorio.crt
 SSLCertificateKeyFile /etc/ssl/private/laboratorio.key
 ```
 
-Posteriormente se comprobó la configuración:
+De esta forma, Apache quedó configurado para utilizar nuestro propio certificado en las conexiones HTTPS.
 
-```bash
-sudo apache2ctl configtest
-```
+**Evidencia: modificación de la configuración de Apache**
 
-obteniendo:
+<img src="capturas/practica GPG/5- cambiamos el certidicado de apache.png"></img>
 
-```text
-Syntax OK
-```
+### 3. Acceso a la página mediante HTTPS
 
-### Evidencias
-
-**Creación del certificado:**
-
-```markdown
-![Creación del certificado](RUTA/4-creamos-certificado-para-https.png)
-```
-
-**Configuración de Apache:**
-
-```markdown
-![Configuración de Apache](RUTA/5-cambiamos-la-configuracion-de-apache.png)
-```
-
-**Comprobación del certificado:**
-
-```markdown
-![Certificado utilizado](RUTA/7-certificado-creado-nuestro.png)
-```
-
----
-
-## 3.6. Análisis HTTPS mediante Wireshark
-
-Finalmente se accedió a la misma página utilizando:
+Desde la máquina cliente se accedió de nuevo a la misma página de login, pero esta vez utilizando HTTPS:
 
 ```text
 https://10.0.0.20/login.html
 ```
 
-Se volvió a introducir información ficticia y se capturó el tráfico.
+Se comprobó que la página se cargaba correctamente mediante el protocolo seguro.
 
-En Wireshark se utilizó el filtro:
+**Evidencia: acceso a la página mediante HTTPS**
+
+<img src="capturas/practica GPG/6-abrimos la web https.png"></img>
+
+### 4. Comprobación del certificado
+
+Desde el navegador se consultó la información del certificado utilizado por la página.
+
+Se pudo comprobar que se estaba utilizando el certificado generado anteriormente para el servidor.
+
+Sin embargo, el navegador continuaba mostrando un aviso indicando que la conexión no era completamente segura o que el certificado no era de confianza.
+
+Esto ocurre porque el certificado utilizado es **autofirmado**: ha sido generado por nosotros mismos y no está firmado por una autoridad certificadora (CA) reconocida por el navegador.
+
+Es importante diferenciar ambos aspectos:
+
+- **La conexión sí utiliza HTTPS:** los datos de la comunicación están protegidos mediante TLS.
+- **El certificado no está validado por una CA de confianza:** el navegador no puede verificar su confianza mediante una autoridad certificadora reconocida.
+
+Por tanto, el aviso del navegador no significa que Apache no esté utilizando HTTPS, sino que existe un problema de confianza en la identidad del certificado.
+
+**Evidencia: comprobación de nuestro certificado**
+
+<img src="capturas/practica GPG/7-certificado creado nuestro.png"></img>
+
+---
+
+## 3.6. Análisis del tráfico HTTPS mediante Wireshark
+
+Una vez comprobado que la página funcionaba mediante HTTPS, se realizó una segunda captura de tráfico para comparar los resultados con la práctica HTTP.
+
+Desde el equipo cliente se accedió a:
+
+```text
+https://10.0.0.20/login.html
+```
+
+Se introdujeron nuevamente datos ficticios en el formulario y se capturó la comunicación mediante Wireshark.
+
+Para localizar el tráfico relacionado con la conexión segura se utilizó el filtro:
 
 ```text
 tls
 ```
 
-La captura mostró tráfico:
+En la captura se pudieron observar diferentes elementos del protocolo TLS, entre ellos:
 
 ```text
 TLSv1.3
@@ -600,11 +644,9 @@ Server Hello
 Application Data
 ```
 
-### Evidencia HTTPS
+**Evidencia: captura HTTPS mediante Wireshark**
 
-```markdown
-![Tráfico HTTPS analizado con Wireshark](RUTA/8-wireshark-resultado-https.png)
-```
+<img src="capturas/practica GPG/8-wireshrak resultado https.png"></img>
 
 A diferencia de la práctica HTTP, no aparece el contenido del formulario como texto legible.
 
